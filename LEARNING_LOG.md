@@ -36,6 +36,23 @@ Dated notes in my own words. Newest at the bottom.
 - Being honest about Kafka: I haven't used it for real. My hands-on messaging is AWS SQS/SNS; Kafka I only know as concepts.
 - How I felt: at one point I doubted I could pass. What I realised: it's a fluency gap from coding with AI every day, not a lack of ability. Practice brings it back.
 
+## 2026-11-30 (JVM and concurrency)
+- **Class loading.** Classes load lazily, the first time they're used. Three loaders: Bootstrap (core JDK: `String`, `HashMap`), Platform (extra JDK modules like `java.sql`) and Application (my code and jars). Parent delegation: each loader asks its parent first ("always ask the boss first"), so the real `java.lang.String` always wins and nobody can replace core classes.
+- **Load, Link, Initialize** = "find it, check it, run the statics". Statics belong to the class, not to each object: static fields (one shared copy) and `static { }` blocks, run once at first use.
+- `ClassNotFoundException` = asked for a class by name and it isn't there (missing jar). `NoClassDefFoundError` = it was there at compile time, missing at runtime or its static block crashed.
+- **Race condition.** `count++` is read, add, write, so two threads can lose an update. My demo: 4 threads x 100,000 gave 398,924 instead of 400,000.
+- Fixes: `synchronized` (one key, returned automatically), `ReentrantLock` (key with a timer, `tryLock`; unlock in `finally`), `AtomicInteger` (no lock, CAS).
+- **CAS** (compare-and-swap): "change it only if nobody touched it; otherwise read again and retry".
+- **Thread pool**: a few threads created once, reused, taking tasks from a queue. Bound the queue. A pool doesn't fix a race; it creates the concurrency.
+- A Spring `@Service` is a singleton and **Tomcat** (the web server inside Spring Boot) runs each request on one of its threads, so a field like `requestsToday++` is shared by many threads. Fix: `AtomicInteger`; with several instances, a shared counter such as Redis `INCR` (add 1 to a key, atomically, on the Redis server).
+
+## 2026-12-01 (live coding: log summary)
+- Exercise from a real senior Java interview: one String of log lines, return the number of ERROR lines plus the earliest and latest timestamp.
+- I asked the edge cases first: no ERROR lines (count 0, timestamps still from all lines), one line (earliest = latest), empty input (0 and nulls).
+- My solution: `logs.lines()`, `split("\\s+", 3)`, `Instant.parse`, keep min/max with `isBefore` / `isAfter`, `"ERROR".equalsIgnoreCase(level)`, skip broken lines with try/catch. One pass, O(n), no sorting.
+- Mistakes I fixed: a missing `;` after an import, a record declared with `;` instead of `{}`, a record created without `new`, and two public types in one file (only one public top-level type per file).
+- Mixed-up idea I corrected: earliest/latest come from ALL lines, not only ERROR lines. And it's `split("\\n")` with a backslash, not `"/n"`.
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
