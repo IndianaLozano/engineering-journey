@@ -9,6 +9,7 @@ I'm a backend engineer (Java, Kotlin, TypeScript) working in payments and securi
 | Step | Topic | Status |
 |------|-------|--------|
 | 00 | [Live coding](live-coding) in Java, TypeScript, Python | In progress, 3 problems solved |
+| 00 | [System design](system-design): [real-time stock ticker](system-design/stock-ticker.md) | In progress |
 | 01 | [Containers](01-containers) (Docker) | Started, notes in the log |
 | 02 | [Kubernetes](02-kubernetes) | Planned |
 | 03 | [TLS & PKI](03-tls-pki) | Planned |
@@ -18,6 +19,7 @@ I'm a backend engineer (Java, Kotlin, TypeScript) working in payments and securi
 ## Where to look
 - [`LEARNING_LOG.md`](LEARNING_LOG.md): dated notes, in my own words.
 - [`live-coding/`](live-coding): solved problems with approach, complexity and tests.
+- [`system-design/`](system-design): design exercises with diagrams and the reasoning behind each decision.
 
 ## About me
 [Portfolio](https://indianalozano.github.io/PortfolioWebIndianaLozano/) · [LinkedIn](https://www.linkedin.com/in/indianalozano/)

@@ -53,6 +53,13 @@ Dated notes in my own words. Newest at the bottom.
 - Mistakes I fixed: a missing `;` after an import, a record declared with `;` instead of `{}`, a record created without `new`, and two public types in one file (only one public top-level type per file).
 - Mixed-up idea I corrected: earliest/latest come from ALL lines, not only ERROR lines. And it's `split("\\n")` with a backslash, not `"/n"`.
 
+## 2026-12-02 (system design: real-time stock ticker)
+- Interview exercise: 100,000 price updates per second, 5 million WebSocket subscribers, p99 under 100 ms, 7-day replay. Write-up with diagrams: [system-design/stock-ticker.md](system-design/stock-ticker.md).
+- Big lesson: ingesting 10 MB/s is easy; the hard part is the **fan-out** (one update × millions of connections). Control it with conflation (only the latest price per symbol) and batching (flush every ~100 ms).
+- SQS was the wrong tool here: a queue gives each message to ONE consumer and deletes it. I needed every gateway to read every update, in order per symbol, with replay. That's a **log** (Kafka/Kinesis) partitioned by symbol, with 7-day retention.
+- Keep subscriptions in the gateway's memory (`symbol → connections`), not a database lookup per message.
+- What I got right in my first draft: splitting work by symbol, consumers between ingestion and delivery, and a WebSocket gateway as the only thing clients talk to.
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
