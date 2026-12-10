@@ -56,3 +56,19 @@ Plain ASCII (`hello`) gives the same bytes in both, so the bug only shows up wit
 
 - **It protects against:** a corrupted or incomplete download, or a file swapped on a mirror while the official page stays intact. You hash the file and compare.
 - **It doesn't protect against:** an attacker who controls the whole page. They replace the file *and* publish the matching hash. A hash proves the file matches the hash, not who published it. For that you need a **signature** (the publisher signs with a private key and you verify with their public key), or a hash served from a separate trusted channel.
+
+### The same idea, in simple terms
+
+```
+Official page says:   9f86d08...
+My file gives:        9f86d08...   ✅ same → the file arrived intact
+My file gives:        a3c41e7...   ❌ different → something changed
+
+Hacked page says:     a3c41e7...   ← hash of the malware
+My file gives:        a3c41e7...   ✅ "same"... but it's the malware
+```
+
+Anyone can compute a hash; no key is needed. So if the attacker controls both the file and the page, they publish the hash of their own file and everything "matches".
+
+- **A hash detects changes.**
+- **A signature also proves who made it:** the company signs with a private key only it has, and I verify with its public key. An attacker can change the file but can't sign it, so verification fails. It's the same lesson as HMAC: when there is an attacker, a hash alone isn't enough; you need a secret or a key.
