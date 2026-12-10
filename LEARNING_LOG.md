@@ -60,6 +60,15 @@ Dated notes in my own words. Newest at the bottom.
 - Keep subscriptions in the gateway's memory (`symbol → connections`), not a database lookup per message.
 - What I got right in my first draft: splitting work by symbol, consumers between ingestion and delivery, and a WebSocket gateway as the only thing clients talk to.
 
+## 2026-12-10 (security: CIA triad, AuthN vs AuthZ)
+- **Learned:** the CIA triad is what security protects: Confidentiality (only the right people can read it), Integrity (nobody changes it unnoticed), Availability (it works when you need it). AuthN asks "who are you?" and AuthZ asks "what can you do?", always in that order. Note: [notes/security/cia-authn-authz.md](notes/security/cia-authn-authz.md).
+- **Built:** a hand-drawn sketch of both diagrams, with one example per letter (leaked bank data, payment data modified in transit, DDoS on the login).
+- **HMAC** is a keyed hash (a MAC): it proves integrity and that the sender holds the shared secret.
+- **Status codes:** `401 Unauthorized` = AuthN failed (it really means unauthenticated); `403 Forbidden` = AuthZ failed.
+- **Check I answered:** a logged-in user who changes the ID in the URL and sees another account is an AuthZ failure (IDOR) that breaks confidentiality; if they could also change the data, it breaks integrity too.
+- **Going further:** to prevent IDOR across a whole API, enforce ownership in the data layer (scoped repositories or RLS, actor taken from auth, one `authorize(actor, action, resource)` check, a two-user test in CI). Details in the note.
+- **Tomorrow:** what does a hash guarantee, and what doesn't it?
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
