@@ -20,6 +20,7 @@ I'm a backend engineer (Java, Kotlin, TypeScript) working in payments and securi
 - [`LEARNING_LOG.md`](LEARNING_LOG.md): dated notes, in my own words.
 - [`live-coding/`](live-coding): solved problems with approach, complexity and tests.
 - [`notes/`](notes): concept notes (security, crypto, identity, fundamentals) with drawings.
+- [`labs/`](labs): small runnable projects and snippets (crypto first).
 - [`system-design/`](system-design): design exercises with diagrams and the reasoning behind each decision.
 
 ## About me

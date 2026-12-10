@@ -69,6 +69,13 @@ Dated notes in my own words. Newest at the bottom.
 - **Going further:** to prevent IDOR across a whole API, enforce ownership in the data layer (scoped repositories or RLS, actor taken from auth, one `authorize(actor, action, resource)` check, a two-user test in CI). Details in the note.
 - **Tomorrow:** what does a hash guarantee, and what doesn't it?
 
+## 2026-12-10 (crypto: hashing)
+- **Learned:** a hash is a one-way, deterministic fingerprint of bytes. It guarantees integrity against accidental changes, not secrecy and not who produced it (that needs HMAC or a signature). Fast hashes like SHA-256 are wrong for passwords. Note: [notes/crypto/hashing.md](notes/crypto/hashing.md).
+- **Built:** [labs/00-crypto-snippets/Sha256.kt](labs/00-crypto-snippets/Sha256.kt): SHA-256 as hex with `MessageDigest`, with checks for "hello", the empty string and the avalanche effect.
+- **Key details:** text becomes bytes through a charset (`ñ` is `c3 b1` in UTF-8 and `f1` in ISO-8859-1, so the hashes differ): always use UTF-8 explicitly. `%02x` writes each byte as two hex characters, keeping the leading zero. `MessageDigest` isn't thread-safe: one instance per call.
+- **Check I answered:** a hash on a download page catches corrupted or swapped files, but not an attacker who controls the page and replaces both; that needs a signature.
+- **Tomorrow:** install Kotlin tooling and rewrite Two Sum in Kotlin.
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
