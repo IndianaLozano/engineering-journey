@@ -76,6 +76,13 @@ Dated notes in my own words. Newest at the bottom.
 - **Check I answered:** a hash on a download page catches corrupted or swapped files, but not an attacker who controls the page and replaces both; that needs a signature.
 - **Tomorrow:** install Kotlin tooling and rewrite Two Sum in Kotlin.
 
+## 2026-12-14 (AI: how an LLM works; Kotlin collections)
+- **Learned:** an LLM predicts the next token in a loop: tokenize, embed, score, sample. Temperature controls how adventurous the sampling is. Hallucinations come from optimizing for plausible text, not verified facts. Note: [notes/ai/how-llms-work.md](notes/ai/how-llms-work.md).
+- **Built:** [labs/ai/TinyLm.kt](labs/ai/TinyLm.kt), a toy bigram model in Kotlin that generated a fluent but false sentence from true training data.
+- **Kotlin collections:** `groupBy { key }` gives buckets (`Map<K, List<V>>`), `groupingBy { key }.eachCount()` gives counts (`Map<K, Int>`), `mapValues` keeps the keys and transforms the values. Failed logins per user: `logins.filter { !it.ok }.groupingBy { it.user }.eachCount()`.
+- **Going further:** ways to reduce hallucinations: grounding (RAG), a self-check pass against the input, tools for facts, low temperature, citations, evals and human review.
+- **Tomorrow:** embeddings: how "similar meaning" becomes "close vectors".
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
