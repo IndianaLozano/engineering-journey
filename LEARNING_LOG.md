@@ -5,7 +5,7 @@ Dated notes in my own words. Newest at the bottom.
 ## 2026-11-25
 - Set up two GitHub accounts on one Mac: an SSH host alias per account and a per-folder git identity (includeIf).
 - Why it works: SSH picks the key by Host name; git picks the identity by folder.
-- Image vs container, in my words: an image is a read-only template: your app, its dependencies and its configuration, built in layers. A container is a running instance of that image, with its own thin writable layer on top. It's like a class and an object: from one image you can run many containers.
+- Image vs container, in my words: an image is like a blueprint of an application or service, built in layers of configuration and dependencies. A container is a running instance of an image: it adds its own thin writable layer on top and is ephemeral by nature. A container can run a database, but the data should live outside it (a volume or an external database), because when the container is deleted, its data is lost.
 
 ## 2026-11-26
 - Planned the first Spring Boot project (kept locally for now) to practice REST, validation, persistence and tests step by step.
@@ -82,6 +82,13 @@ Dated notes in my own words. Newest at the bottom.
 - **Kotlin collections:** `groupBy { key }` gives buckets (`Map<K, List<V>>`), `groupingBy { key }.eachCount()` gives counts (`Map<K, Int>`), `mapValues` keeps the keys and transforms the values. Failed logins per user: `logins.filter { !it.ok }.groupingBy { it.user }.eachCount()`.
 - **Going further:** ways to reduce hallucinations: grounding (RAG), a self-check pass against the input, tools for facts, low temperature, citations, evals and human review.
 - **Tomorrow:** embeddings: how "similar meaning" becomes "close vectors".
+
+## 2026-12-15 (crypto: password storage)
+- **Learned:** passwords need a unique random salt and a deliberately slow hash (Argon2id, bcrypt or PBKDF2), never a fast one like SHA-256. The salt kills precomputed tables and forces the attacker to crack each user separately. Note: [notes/crypto/password-storage.md](notes/crypto/password-storage.md).
+- **Built:** [labs/00-crypto-snippets/PasswordHash.kt](labs/00-crypto-snippets/PasswordHash.kt): PBKDF2-HMAC-SHA256 with a 16-byte salt and 600,000 iterations, stored as `iterations:salt:hash`, verified with a constant-time compare (~120 ms per verify).
+- **Key details:** Argon2id is memory-hard, which makes GPU attacks expensive; bcrypt uses only the first 72 bytes; FIPS environments require PBKDF2.
+- **Trade-off:** lowering the work factor to speed up login makes offline cracking proportionally faster. Measure first, then tune within safe ranges.
+- **Tomorrow:** HMAC for webhooks (start of the HMAC lab).
 
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
