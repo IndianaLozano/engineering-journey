@@ -10,6 +10,7 @@ I'm a backend engineer (Java, Kotlin, TypeScript) working in payments and securi
 |------|-------|--------|
 | 00 | [Live coding](live-coding) in Java, TypeScript, Python | In progress, 3 problems solved |
 | 00 | [System design](system-design): [real-time stock ticker](system-design/stock-ticker.md) | In progress |
+| 00 | [Identity](notes/identity/oidc-login.md): [OIDC login lab](labs/01-oidc-login) (Node.js) | In progress, runs against a local simulator |
 | 01 | [Containers](01-containers) (Docker) | Started, notes in the log |
 | 02 | [Kubernetes](02-kubernetes) | Planned |
 | 03 | [TLS & PKI](03-tls-pki) | Planned |
