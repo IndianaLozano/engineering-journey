@@ -90,6 +90,13 @@ Dated notes in my own words. Newest at the bottom.
 - **Trade-off:** lowering the work factor to speed up login makes offline cracking proportionally faster. Measure first, then tune within safe ranges.
 - **Tomorrow:** HMAC for webhooks (start of the HMAC lab).
 
+## 2026-12-28 (identity: login with OpenID Connect)
+- **Learned:** in the authorization code flow with PKCE, the app never sees the password: it redirects to an identity server, gets a one-time code and exchanges it for tokens. `state`, `nonce` and `code_verifier` each stop a different attack. Note: [notes/identity/oidc-login.md](notes/identity/oidc-login.md).
+- **Built (with Claude):** [labs/01-oidc-login](labs/01-oidc-login), a Node.js app with login, a protected API, token refresh and logout, plus a local simulator of the parts of VU ONE it uses. Tested against the simulator only, not a real tenant.
+- **Key details:** decoding a JWT is not verifying it; tokens stay on the server and the browser only gets a session cookie; logout must also end the identity server's session.
+- **Links to earlier notes:** 401 vs 403 again, now with tokens: an altered token is `401`, a valid service token on a people-only endpoint is `403`.
+- **Next:** write a test for `GET /api/negocio` (only tokens with `active_scope` = `BUSINESS`), then the endpoint; after that, add the missing `aud` check to the API.
+
 ## Next
 - Valid Palindrome (two pointers), then Top K Frequent Elements.
 - Push the Spring Boot project and write up what each layer does.
